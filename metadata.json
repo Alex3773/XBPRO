@@ -1,0 +1,6 @@
+{
+  "name": "ХБ Калинковичи",
+  "description": "Единая цифровая экосистема «ХБ Калинковичи»: расписание, группы, замены, NFC-пропуск, Новости, Форум, Маркет, Мессенджер и Student Life в стиле AMOLED Black",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

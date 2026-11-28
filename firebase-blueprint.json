@@ -1,0 +1,441 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator directory record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "grantedAtMs": { "type": "number" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Global system configuration (maintenance, sections_access, accounts_epoch).",
+      "type": "object",
+      "properties": {
+        "isActive": { "type": "boolean" },
+        "message": { "type": "string" },
+        "time": { "type": "string" },
+        "reason": { "type": "string" },
+        "epoch": { "type": "number" }
+      }
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "College user profile, customization, notifications state, and role/moderation metadata.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "group": { "type": "string" },
+        "role": { "type": "string" },
+        "userRoleCode": { "type": "string" },
+        "isAdmin": { "type": "boolean" },
+        "isDeveloper": { "type": "boolean" },
+        "isStaff": { "type": "boolean" },
+        "isBlocked": { "type": "boolean" },
+        "isPremium": { "type": "boolean" },
+        "chatAccessGranted": { "type": "boolean" },
+        "chatAccessStatus": { "type": "string" },
+        "selectedTheme": { "type": "string" }
+      }
+    },
+    "Substitution": {
+      "title": "Substitution",
+      "description": "Daily class substitution or cancellation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "time": { "type": "string" },
+        "room": { "type": "string" },
+        "group": { "type": "string" },
+        "day": { "type": "string" },
+        "lessonNumbersText": { "type": "string" },
+        "lessonNumbers": { "type": "array" },
+        "replacementSubject": { "type": "string" },
+        "teacher": { "type": "string" }
+      },
+      "required": ["id", "type", "group"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Broadcast or targeted college notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "targetGroup": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "createdAtEpochMs": { "type": "number" }
+      },
+      "required": ["id", "title", "message", "targetUserId"]
+    },
+    "NewsPost": {
+      "title": "NewsPost",
+      "description": "Official college news post with optional interactive mini-app.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string" },
+        "isPublished": { "type": "boolean" },
+        "likedUserIds": { "type": "array" },
+        "commentsCount": { "type": "number" }
+      },
+      "required": ["id", "title", "content", "isPublished"]
+    },
+    "NewsComment": {
+      "title": "NewsComment",
+      "description": "Comment on an app_news post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAtEpochMs": { "type": "number" }
+      },
+      "required": ["id", "postId", "authorId", "text"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Direct or group chat metadata container.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "isGroup": { "type": "boolean" },
+        "updatedAtEpochMs": { "type": "number" }
+      }
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a direct or group chat.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "text": { "type": "string" },
+        "timestampEpochMs": { "type": "number" }
+      },
+      "required": ["id", "senderId", "recipientId", "timestampEpochMs"]
+    },
+    "GroupChat": {
+      "title": "GroupChat",
+      "description": "College group chat metadata and membership.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "adminIds": { "type": "array" },
+        "memberIds": { "type": "array" }
+      },
+      "required": ["id", "name", "ownerId", "memberIds"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Pending, accepted, or rejected friend request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "senderId", "receiverId", "status"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Confirmed bidirectional friendship link.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId1": { "type": "string" },
+        "userId2": { "type": "string" }
+      },
+      "required": ["id", "userId1", "userId2"]
+    },
+    "ChatAccessRequest": {
+      "title": "ChatAccessRequest",
+      "description": "Student verification request for messaging access.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "desiredUsername": { "type": "string" },
+        "fullName": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "userId", "status"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "User support ticket or QA bug report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string" },
+        "replyText": { "type": "string" }
+      },
+      "required": ["id", "userId", "subject", "description", "status"]
+    },
+    "Poll": {
+      "title": "Poll",
+      "description": "College poll created by administration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "question": { "type": "string" },
+        "options": { "type": "array" },
+        "votes": { "type": "object" },
+        "votedUserIds": { "type": "array" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "title", "options", "isActive"]
+    },
+    "GiftCertificate": {
+      "title": "GiftCertificate",
+      "description": "Redeemable HB Premium gift certificate.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "durationDays": { "type": "number" },
+        "isRedeemed": { "type": "boolean" },
+        "redeemedBy": { "type": "string" }
+      },
+      "required": ["id", "code", "durationDays", "isRedeemed"]
+    },
+    "StudentPass": {
+      "title": "StudentPass",
+      "description": "Account-bound digital student pass card, NFC UID metadata, card design, and turnstile integration status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "groupName": { "type": "string" },
+        "collegeName": { "type": "string" },
+        "officialPassNumber": { "type": "string" },
+        "cardUid": { "type": "string" },
+        "cardUidKey": { "type": "string" },
+        "cardTech": { "type": "string" },
+        "cardDesignId": { "type": "string" },
+        "status": { "type": "string" },
+        "preferredChannel": { "type": "string" },
+        "providerId": { "type": "string" },
+        "turnstileIntegrationReady": { "type": "boolean" },
+        "credentialRefId": { "type": "string" },
+        "requestNote": { "type": "string" },
+        "reviewComment": { "type": "string" },
+        "reviewedByUid": { "type": "string" },
+        "reviewedByName": { "type": "string" },
+        "requestedAtEpochMs": { "type": "number" },
+        "reviewedAtEpochMs": { "type": "number" },
+        "updatedAtEpochMs": { "type": "number" }
+      },
+      "required": ["userId", "status", "cardDesignId", "providerId", "turnstileIntegrationReady"]
+    },
+    "StudentPassClaim": {
+      "title": "StudentPassClaim",
+      "description": "Uniqueness lock binding a physical NFC card UID 1:1 to a single student account.",
+      "type": "object",
+      "properties": {
+        "cardUidKey": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "updatedAtEpochMs": { "type": "number" }
+      },
+      "required": ["cardUidKey", "ownerUid", "updatedAtEpochMs"]
+    },
+    "NewYearConfig": {
+      "title": "NewYearConfig",
+      "description": "Seasonal New Year update global control (AUTO Dec 1 - Jan 15, FORCE_ON, FORCE_OFF).",
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string" },
+        "updatedByUid": { "type": "string" },
+        "updatedByName": { "type": "string" },
+        "updatedAtEpochMs": { "type": "number" }
+      },
+      "required": ["mode", "updatedByUid", "updatedByName", "updatedAtEpochMs"]
+    },
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "College teacher profile managed exclusively by the app owner, with aggregate anonymous star rating.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "subjects": { "type": "string" },
+        "position": { "type": "string" },
+        "room": { "type": "string" },
+        "info": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "tags": { "type": "array" },
+        "averageRating": { "type": "number" },
+        "ratingsCount": { "type": "number" },
+        "starCounts": { "type": "object" },
+        "createdAtEpochMs": { "type": "number" },
+        "updatedAtEpochMs": { "type": "number" }
+      },
+      "required": ["id", "fullName", "subjects", "position", "room", "info", "photoUri", "tags", "averageRating", "ratingsCount", "starCounts", "createdAtEpochMs", "updatedAtEpochMs"]
+    },
+    "TeacherReview": {
+      "title": "TeacherReview",
+      "description": "Anonymous student star rating (1-5) and optional review text for a teacher.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAtEpochMs": { "type": "number" },
+        "updatedAtEpochMs": { "type": "number" }
+      },
+      "required": ["id", "teacherId", "rating", "comment", "createdAtEpochMs", "updatedAtEpochMs"]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Private PII and user-only preferences stored strictly under /users/{userId}/private/account.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "blackList": { "type": "array" },
+        "notificationSettings": { "type": "object" },
+        "readNotificationIds": { "type": "array" },
+        "dismissedNotificationIds": { "type": "array" },
+        "updatedAtEpochMs": { "type": "number" }
+      },
+      "required": ["updatedAtEpochMs"]
+    },
+    "CollegeGroup": {
+      "title": "CollegeGroup",
+      "description": "College academic group metadata synced across devices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "lessonCount": { "type": "number" },
+        "finishTime": { "type": "string" },
+        "isUnderDevelopment": { "type": "boolean" },
+        "course": { "type": "number" },
+        "createdAtEpochMs": { "type": "number" },
+        "updatedAtEpochMs": { "type": "number" }
+      },
+      "required": ["id", "name", "lessonCount", "finishTime", "isUnderDevelopment", "course"]
+    },
+    "GroupScheduleOverride": {
+      "title": "GroupScheduleOverride",
+      "description": "Per-group admin-edited weekly timetable overrides.",
+      "type": "object",
+      "properties": {
+        "groupName": { "type": "string" },
+        "days": { "type": "object" },
+        "updatedByUid": { "type": "string" },
+        "updatedAtEpochMs": { "type": "number" }
+      },
+      "required": ["groupName", "days", "updatedByUid", "updatedAtEpochMs"]
+    },
+    "AuditLogItem": {
+      "title": "AuditLogItem",
+      "description": "Immutable administrative and moderation audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetUserName": { "type": "string" },
+        "targetUserUsername": { "type": "string" },
+        "action": { "type": "string" },
+        "oldValue": { "type": "string" },
+        "newValue": { "type": "string" },
+        "reason": { "type": "string" },
+        "timestampEpochMs": { "type": "number" },
+        "time": { "type": "string" }
+      },
+      "required": ["id", "actorId", "action", "timestampEpochMs"]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "User-submitted moderation report against another user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetUserName": { "type": "string" },
+        "targetUserUsername": { "type": "string" },
+        "reason": { "type": "string" },
+        "evidenceDetails": { "type": "string" },
+        "status": { "type": "string" },
+        "adminDecision": { "type": "string" },
+        "timestampEpochMs": { "type": "number" }
+      },
+      "required": ["id", "authorId", "targetUserId", "reason", "status", "timestampEpochMs"]
+    },
+    "UserTag": {
+      "title": "UserTag",
+      "description": "Custom or system badge tag assigned to college users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "description": { "type": "string" },
+        "privileges": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "updatedAtEpochMs": { "type": "number" }
+      },
+      "required": ["id", "name", "colorHex", "isActive"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Admin role registry" },
+    "/system/new_year_config": { "schema": { "$ref": "#/entities/NewYearConfig" }, "description": "Global New Year seasonal rollout toggle" },
+    "/system/{docId}": { "schema": { "$ref": "#/entities/SystemConfig" }, "description": "System maintenance and section toggles" },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserAccount" }, "description": "Public user profiles (no PII)" },
+    "/users/{userId}/private/{docId}": { "schema": { "$ref": "#/entities/UserPrivateAccount" }, "description": "Owner/admin private user PII & personal notification/blacklist settings" },
+    "/substitutions/{subId}": { "schema": { "$ref": "#/entities/Substitution" }, "description": "Lesson substitutions" },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "System notifications" },
+    "/app_news/{newsId}": { "schema": { "$ref": "#/entities/NewsPost" }, "description": "College news feed" },
+    "/app_news/{newsId}/comments/{commentId}": { "schema": { "$ref": "#/entities/NewsComment" }, "description": "News comments" },
+    "/chats/{chatId}": { "schema": { "$ref": "#/entities/ChatRoom" }, "description": "Chat room metadata" },
+    "/chats/{chatId}/messages/{messageId}": { "schema": { "$ref": "#/entities/ChatMessage" }, "description": "Chat messages" },
+    "/group_chats/{groupId}": { "schema": { "$ref": "#/entities/GroupChat" }, "description": "Group chats" },
+    "/friend_requests/{requestId}": { "schema": { "$ref": "#/entities/FriendRequest" }, "description": "Friend requests" },
+    "/friends/{friendshipId}": { "schema": { "$ref": "#/entities/Friendship" }, "description": "Friendships" },
+    "/chat_access_requests/{requestId}": { "schema": { "$ref": "#/entities/ChatAccessRequest" }, "description": "Chat access requests" },
+    "/support_tickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Support and QA tickets" },
+    "/polls/{pollId}": { "schema": { "$ref": "#/entities/Poll" }, "description": "College polls" },
+    "/gift_certificates/{certId}": { "schema": { "$ref": "#/entities/GiftCertificate" }, "description": "Premium gift certificates" },
+    "/student_passes/{userId}": { "schema": { "$ref": "#/entities/StudentPass" }, "description": "Student digital passes tied 1:1 to user UID" },
+    "/student_pass_claims/{cardUidKey}": { "schema": { "$ref": "#/entities/StudentPassClaim" }, "description": "1:1 physical NFC UID lock per student account" },
+    "/teachers/{teacherId}": { "schema": { "$ref": "#/entities/TeacherProfile" }, "description": "College teachers directory managed by owner" },
+    "/teachers/{teacherId}/reviews/{reviewId}": { "schema": { "$ref": "#/entities/TeacherReview" }, "description": "Anonymous student star ratings and text reviews" },
+    "/college_groups/{groupId}": { "schema": { "$ref": "#/entities/CollegeGroup" }, "description": "College groups registry synced globally" },
+    "/group_schedules/{groupId}": { "schema": { "$ref": "#/entities/GroupScheduleOverride" }, "description": "Admin-edited weekly timetable overrides per group" },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLogItem" }, "description": "Administrative and moderation action audit trail" },
+    "/user_reports/{reportId}": { "schema": { "$ref": "#/entities/UserReport" }, "description": "User-submitted abuse/conduct reports" },
+    "/user_tags/{tagId}": { "schema": { "$ref": "#/entities/UserTag" }, "description": "Profile badge tags registry" }
+  }
+}
